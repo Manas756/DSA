@@ -55,3 +55,9 @@ M             1000</pre>
 	<li><code>s</code> contains only&nbsp;the characters <code>(&#39;I&#39;, &#39;V&#39;, &#39;X&#39;, &#39;L&#39;, &#39;C&#39;, &#39;D&#39;, &#39;M&#39;)</code>.</li>
 	<li>It is <strong>guaranteed</strong>&nbsp;that <code>s</code> is a valid roman numeral in the range <code>[1, 3999]</code>.</li>
 </ul>
+
+## Solution notes
+
+Scan the numeral from left to right. A symbol contributes its negative value when the next symbol is larger. Otherwise it contributes its positive value. This handles subtractive pairs such as `IV` as `-1 + 5`. For `MCMXCIV`, the same rule gives `1000 - 100 + 1000 - 10 + 100 - 1 + 5 = 1994`.
+
+The input is guaranteed to be a valid Roman numeral, so the conversion can use this local rule without checking numeral syntax. The scan takes `O(n)` time and uses `O(1)` auxiliary space for the fixed symbol table.
