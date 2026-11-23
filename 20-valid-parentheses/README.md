@@ -56,3 +56,9 @@
 	<li><code>1 &lt;= s.length &lt;= 10<sup>4</sup></code></li>
 	<li><code>s</code> consists of parentheses only <code>&#39;()[]{}&#39;</code>.</li>
 </ul>
+
+## Solution notes
+
+The stack holds opening brackets whose closing brackets have yet to appear. The most recent opening bracket must match the next closing bracket. A closing bracket with an empty stack or a different bracket type invalidates the input. For example, `([)]` fails when `)` encounters `[` at the top.
+
+The input is valid if the stack is empty after the scan. Each character is processed once, so time is `O(n)` and auxiliary space is `O(n)` in the worst case.
