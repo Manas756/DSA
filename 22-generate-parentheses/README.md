@@ -14,3 +14,9 @@
 <ul>
 	<li><code>1 &lt;= n &lt;= 8</code></li>
 </ul>
+
+## Solution notes
+
+The search appends `(` while fewer than `n` pairs have been opened. It appends `)` only when a previously opened pair can be closed. These rules ensure that every prefix has at least as many opening as closing parentheses. A prefix of length `2n` is therefore a complete valid result.
+
+There are `C_n` results, where `C_n` is the nth Catalan number. The time is `O(n C_n)`, including the cost of copying strings. Prefixes are passed by value, so the call chain can retain `O(n²)` characters outside the result.
