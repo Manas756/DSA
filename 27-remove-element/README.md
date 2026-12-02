@@ -56,3 +56,9 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 	<li><code>0 &lt;= nums[i] &lt;= 50</code></li>
 	<li><code>0 &lt;= val &lt;= 100</code></li>
 </ul>
+
+## Solution notes
+
+A read index scans the array and a write index counts the values retained so far. At each step, the prefix before the write index contains the retained values from the portion already scanned, in their original order. The write index never passes the read index, so copying a retained value forward is safe.
+
+For `[3, 2, 2, 3]` with target `3`, the method returns `2` and leaves `[2, 2]` in the first two positions. The caller only uses the prefix of returned length. Time is `O(n)` and auxiliary space is `O(1)`.
