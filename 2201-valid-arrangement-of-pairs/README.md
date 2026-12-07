@@ -51,3 +51,9 @@ end<sub>1</sub> = 1 == 1 = start<sub>2</sub>
 	<li>No two pairs are exactly the same.</li>
 	<li>There <strong>exists</strong> a valid arrangement of <code>pairs</code>.</li>
 </ul>
+
+## Solution notes
+
+Treat each pair `[u, v]` as a directed edge from `u` to `v`. A valid arrangement is an Eulerian trail because it uses each edge exactly once. Start at the vertex with one more outgoing edge than incoming edge if one exists. If the degrees balance, start at the first pair's source.
+
+The [C++ solution](valid-arrangement-of-pairs.cpp) implements Hierholzer's algorithm. It removes each edge as it traverses it and records vertices on backtracking. Reversing that order gives the trail, and each consecutive vertex pair gives one output edge. The expected time is `O(V + E)` with hash maps, and the space is `O(V + E)`, including the recursion stack.
