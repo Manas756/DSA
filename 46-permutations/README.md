@@ -19,3 +19,9 @@
 	<li><code>-10 &lt;= nums[i] &lt;= 10</code></li>
 	<li>All the integers of <code>nums</code> are <strong>unique</strong>.</li>
 </ul>
+
+## Solution notes
+
+At recursive index `i`, positions before `i` are fixed and the suffix holds the remaining choices. The loop swaps each suffix value into position `i`, explores that branch, and swaps it back. Restoring the array lets the next branch start with the same available choices.
+
+When every position is fixed, the solution copies the array into the result. Distinct input values give `n!` permutations, so time is `O(n · n!)`, including output copies. The recursion uses `O(n)` auxiliary stack space.
