@@ -41,3 +41,9 @@
 	<li><code>0 &lt;= strs[i].length &lt;= 100</code></li>
 	<li><code>strs[i]</code> consists of lowercase English letters.</li>
 </ul>
+
+## Solution notes
+
+Sorting a copy of each word yields a key that preserves letter counts. For example, `eat`, `tea`, and `ate` all yield `aet`. The hash map associates that key with the original words so the output preserves their spelling. Duplicate words are kept as separate entries.
+
+For `n` words of maximum length `k`, the expected time is `O(n + nk log(k + 1))`, including sorting and hashing. Keys and grouped words use `O(n + nk)` auxiliary space beyond the returned groups.
