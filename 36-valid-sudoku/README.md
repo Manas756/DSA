@@ -61,3 +61,9 @@
 The solution checks 27 units across three passes, covering nine rows, nine columns, and nine 3-by-3 boxes. In each unit, it counts occurrences of digits `1` through `9` and rejects a count above one. Empty cells contain `.` and contribute to none of those counts.
 
 Two copies of `5` in the same box are invalid even when they occupy different rows and columns. The method checks the current board for duplicates. It uses constant time and auxiliary space for the fixed 9-by-9 board.
+
+### How the box pass works
+
+The outer loops use `0`, `3`, and `6` as the starting row and column of each box. From each starting position, the inner loops scan the next three rows and three columns. For example, zero-based cells `(0, 0)` and `(2, 2)` belong to the same box, so identical digits in those cells fail the box check. Cells `(0, 0)` and `(3, 3)` share no row, column, or box, so they can hold the same digit.
+
+A board can pass all three checks with empty cells. A successful check means the filled cells satisfy the uniqueness rules. Determining whether the remaining cells can be filled would require a Sudoku solver.

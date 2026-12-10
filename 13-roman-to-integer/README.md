@@ -61,3 +61,13 @@ M             1000</pre>
 Scan the numeral from left to right. A symbol contributes its negative value when the next symbol is larger. Otherwise it contributes its positive value. This handles subtractive pairs such as `IV` as `-1 + 5`. For `MCMXCIV`, the same rule gives `1000 - 100 + 1000 - 10 + 100 - 1 + 5 = 1994`.
 
 The input is guaranteed to be a valid Roman numeral, so the conversion can use this local rule without checking numeral syntax. The scan takes `O(n)` time and uses `O(1)` auxiliary space for the fixed symbol table.
+
+### Why the next symbol is enough
+
+In valid input, a smaller symbol immediately before a larger symbol starts a subtractive pair. Apply the subtraction to the smaller symbol and let the next iteration add the larger symbol. The last symbol always contributes positively because there is no following Roman symbol.
+
+| Input | Signed contributions | Result |
+| --- | --- | ---: |
+| `III` | `+1 + 1 + 1` | 3 |
+| `VIII` | `+5 + 1 + 1 + 1` | 8 |
+| `XLIX` | `-10 + 50 - 1 + 10` | 49 |
