@@ -30,3 +30,9 @@
 <ul>
 	<li><code>1 &lt;= n &lt;= 45</code></li>
 </ul>
+
+## Solution notes
+
+The final move to step `i` is either one step from `i - 1` or two steps from `i - 2`. Those cases are disjoint, so `ways(i) = ways(i - 1) + ways(i - 2)`. There is one way to reach step one and one way to remain at step zero with an empty sequence of moves.
+
+The loop stores only the two previous counts. For three stairs, the recurrence gives the sequences `1 + 1 + 1`, `1 + 2`, and `2 + 1`. Time is `O(n)` and auxiliary space is `O(1)`.
