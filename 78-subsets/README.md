@@ -25,3 +25,9 @@
 	<li><code>-10 &lt;= nums[i] &lt;= 10</code></li>
 	<li>All the numbers of&nbsp;<code>nums</code> are <strong>unique</strong>.</li>
 </ul>
+
+## Solution notes
+
+Each recursive call decides whether to include the value at the current index. It first appends the value and explores the include branch, then removes it before exploring the exclude branch. After all indices have been visited, the current selection is copied into the output.
+
+For `[1, 2]`, the four leaves contain `[1, 2]`, `[1]`, `[2]`, and `[]`. The search has `2^n` leaves and takes `O(n · 2^n)` time including output copies. The current selection and call stack together use `O(n)` auxiliary space.
