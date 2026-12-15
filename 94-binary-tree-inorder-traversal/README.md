@@ -51,3 +51,9 @@
 
 <p>&nbsp;</p>
 <strong>Follow up:</strong> Recursive solution is trivial, could you do it iteratively?
+
+## Solution notes
+
+For each node, the recursive helper visits the left subtree, records the node's value, then visits the right subtree. A null child returns immediately. For a root `2` with left child `1` and right child `3`, the output is `[1, 2, 3]`. The output is sorted when the input is a binary search tree.
+
+Each node is visited once, which takes `O(n)` time. The recursion uses `O(h)` auxiliary stack space for tree height `h`, reaching `O(n)` on a tree with a single chain of nodes.
