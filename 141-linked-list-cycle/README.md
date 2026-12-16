@@ -40,3 +40,9 @@
 
 <p>&nbsp;</p>
 <p><strong>Follow up:</strong> Can you solve it using <code>O(1)</code> (i.e. constant) memory?</p>
+
+## Solution notes
+
+The slow pointer advances one link per iteration and the fast pointer advances two. A null fast pointer or a null next link means the list ends. Once both pointers are inside a cycle, the fast pointer gains one position per iteration, so it eventually meets the slow pointer.
+
+The comparison checks node addresses. Equal values can appear in distinct nodes without forming a cycle. The algorithm takes `O(n)` time for `n` reachable nodes and uses `O(1)` auxiliary space.
