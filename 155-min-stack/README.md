@@ -42,3 +42,9 @@ minStack.getMin(); // return -2
 	<li>Methods <code>pop</code>, <code>top</code> and <code>getMin</code> operations will always be called on <strong>non-empty</strong> stacks.</li>
 	<li>At most <code>3 * 10<sup>4</sup></code> calls will be made to <code>push</code>, <code>pop</code>, <code>top</code>, and <code>getMin</code>.</li>
 </ul>
+
+## Solution notes
+
+Each entry stores its value and the minimum of all values at or below it. A push compares the new value with the current minimum. A pop removes both the top value and its saved minimum, exposing the minimum that was valid before the push.
+
+For pushes of `3`, `1`, and `1`, the stored minima are `3`, `1`, and `1`. Popping the two `1` entries in turn yields minima of `1` and `3`. Every operation takes `O(1)` time, and the stored entries use `O(n)` space.
