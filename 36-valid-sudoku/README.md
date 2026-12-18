@@ -55,3 +55,9 @@
 	<li><code>board[i].length == 9</code></li>
 	<li><code>board[i][j]</code> is a digit <code>1-9</code> or <code>&#39;.&#39;</code>.</li>
 </ul>
+
+## Solution notes
+
+The solution checks 27 units across three passes, covering nine rows, nine columns, and nine 3-by-3 boxes. In each unit, it counts occurrences of digits `1` through `9` and rejects a count above one. Empty cells contain `.` and contribute to none of those counts.
+
+Two copies of `5` in the same box are invalid even when they occupy different rows and columns. The method checks the current board for duplicates. It uses constant time and auxiliary space for the fixed 9-by-9 board.
