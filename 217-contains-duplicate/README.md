@@ -40,3 +40,9 @@
 	<li><code>1 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>
 	<li><code>-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></code></li>
 </ul>
+
+## Solution notes
+
+The first pass counts every value in a hash map. The second pass returns `true` if any count exceeds one. For `[4, 1, 4]`, the first pass records a count of two for `4`. For `[4, 1, -1]`, all counts are one and the method returns `false`.
+
+The expected running time is `O(n)` because hash-table updates take expected constant time. Auxiliary space is `O(u)`, where `u` is the number of distinct values.
