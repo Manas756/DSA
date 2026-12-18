@@ -36,3 +36,9 @@
 	<li><code>1 &lt;= s.length &lt;= 10<sup>5</sup></code></li>
 	<li><code>s</code> consists of only lowercase English letters.</li>
 </ul>
+
+## Solution notes
+
+The first pass counts occurrences in a 26-entry array indexed by lowercase letter. The second pass scans the original string from left to right and returns the first index whose count is one. Preserving visit order in the second pass is what makes the returned index the earliest one.
+
+For `loveleetcode`, the method returns `2`, the index of `v`. When all counts for characters present in the input exceed one, the method returns `-1`. Time is `O(n)` and auxiliary space is `O(1)` for the fixed alphabet.
