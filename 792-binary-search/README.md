@@ -28,3 +28,9 @@
 	<li>All the integers in <code>nums</code> are <strong>unique</strong>.</li>
 	<li><code>nums</code> is sorted in ascending order.</li>
 </ul>
+
+## Solution notes
+
+The recursive search considers an inclusive interval `[start, end]`. It checks the midpoint first. Because the input is sorted, a smaller midpoint value leaves only the right half as a candidate, and a larger value leaves only the left half. Each call excludes the midpoint it already checked.
+
+If the interval is empty, the target is absent and the method returns `-1`. Every call halves the number of candidates, so time is `O(log n)` and the recursive call stack uses `O(log n)` auxiliary space.
