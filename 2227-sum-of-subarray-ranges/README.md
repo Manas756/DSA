@@ -52,3 +52,9 @@ So the sum of all ranges is 0 + 0 + 0 + 2 + 0 + 2 = 4.
 
 <p>&nbsp;</p>
 <p><strong>Follow-up:</strong> Could you find a solution with <code>O(n)</code> time complexity?</p>
+
+## Solution notes
+
+For each left endpoint, the [C++ solution](sum-of-subarray-ranges.cpp) extends the right endpoint one element at a time and updates the running minimum and maximum. This gives the range of each subarray in constant time once its endpoints are chosen. Single-element subarrays can be skipped because their range is zero.
+
+The solution takes `O(n²)` time and `O(1)` extra space. It uses a 64-bit accumulator because the sum can exceed the range of a 32-bit integer.
